@@ -14,5 +14,3 @@
 6. [随机逼近](notes/chapter6.pdf) · 增量均值与 Robbins–Monro 算法
 7. [时序差分](notes/chapter7.pdf) · 一步采样、TD 误差与价值更新
 8. [价值函数近似](notes/chapter8.pdf) · 线性特征、最小二乘与 TD 近似
-
-[下载离线阅读页和 PDF](https://github.com/cyzf1007hh/rl-math-study/archive/refs/heads/main.zip)。解压后用浏览器打开 `index.html`，点任意一章就能跳到正文。
