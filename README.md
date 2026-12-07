@@ -4,7 +4,7 @@
 
 **[翻开教材](book/强化学习的数学原理%2015623207.pdf)** · 赵世钰 著 · 295 页 · [下载整本 PDF](https://github.com/cyzf1007hh/rl-math-study/raw/refs/heads/main/book/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%2015623207.pdf)
 
-## 挑一章笔记
+## 笔记记录
 
 1. [基本概念](notes/chapter1.pdf) · 状态、动作与马尔可夫决策过程
 2. [贝尔曼方程](notes/chapter2.pdf) · 回报、状态价值与递推关系
