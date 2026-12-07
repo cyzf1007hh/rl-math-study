@@ -6,88 +6,62 @@
   <meta name="color-scheme" content="light">
   <title>强化学习数学原理学习</title>
   <link rel="stylesheet" href="assets/study-desk.css">
+  <script src="assets/study-desk.js" defer></script>
 </head>
-<body id="top">
+<body>
+  <header class="wrap top">
+    <div class="identity">
+      <span class="mark" aria-hidden="true"></span>
+      <span>强化学习数学原理学习</span>
+    </div>
+    <a class="textbook" href="book/强化学习的数学原理%2015623207.pdf" target="_blank" rel="noopener">
+      <img src="assets/book-cover.jpg" width="600" height="717" alt="">
+      <span>翻开教材 <span aria-hidden="true">↗</span></span>
+    </a>
+  </header>
+
   <main class="wrap">
-    <section class="intro" id="book" aria-labelledby="title">
-      <div class="intro-copy">
-        <h1 id="title"><span>强化学习</span><span class="highlight">数学原理学习</span></h1>
-        <p>从马尔可夫决策过程，读到价值函数近似。</p>
-        <div class="actions">
-          <a class="book-button" href="book/强化学习的数学原理%2015623207.pdf" target="_blank" rel="noopener">翻开教材 <span aria-hidden="true">↗</span></a>
-          <a class="notes-button" href="#notes">挑一章笔记 <span aria-hidden="true">↓</span></a>
-        </div>
+    <section aria-labelledby="desk-title">
+      <div class="desk-head">
+        <h1 id="desk-title">随手翻笔记</h1>
+        <button class="shuffle" type="button" hidden><span aria-hidden="true">✦</span> 随手挑一章</button>
       </div>
-      <figure class="desk">
-        <div class="desk-papers">
-          <span class="paper-note" aria-hidden="true">
-            <img src="assets/chapter2-sheet.jpg" width="456" height="588" alt="">
-          </span>
-          <a class="paper-book" href="book/强化学习的数学原理%2015623207.pdf" target="_blank" rel="noopener">
-            <img src="assets/book-cover.jpg" width="600" height="717" alt="打开《强化学习的数学原理》PDF">
+
+      <div class="notebook" id="open-note">
+        <div class="note-copy">
+          <div class="note-info" aria-live="polite" aria-atomic="true">
+            <p class="tag"><span id="note-chapter">第 1 章</span><span aria-hidden="true">·</span><span id="note-pages">3 页</span></p>
+            <h2 id="note-title">基本概念</h2>
+            <p id="note-summary">状态、动作与马尔可夫决策过程</p>
+          </div>
+          <a class="open-pdf" id="note-pdf" href="notes/chapter1.pdf#page=2" target="_blank" rel="noopener">读这章 PDF <span aria-hidden="true">↗</span></a>
+          <div class="page-buttons" hidden>
+            <button type="button" data-step="-1">← <span>上一章</span></button>
+            <button type="button" data-step="1"><span>下一章</span> →</button>
+          </div>
+          <span class="doodle" aria-hidden="true"></span>
+        </div>
+
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="preview-wrap">
+          <a class="sheet" id="note-preview-link" href="notes/chapter1.pdf#page=2" target="_blank" rel="noopener" aria-label="打开第 1 章完整笔记">
+            <img id="note-preview" src="assets/previews/chapter1.jpg" width="515" height="664" alt="第 1 章基本概念的手写笔记正文第一页">
           </a>
         </div>
-        <figcaption>《强化学习的数学原理》 · 赵世钰 著</figcaption>
-      </figure>
-    </section>
-
-    <section class="notes" id="notes" aria-labelledby="notes-title">
-      <div class="notes-heading">
-        <h2 id="notes-title">挑一章笔记</h2>
-        <p>8 章 · 74 页</p>
       </div>
-      <ol class="chapters" role="list">
-        <li><a class="chapter" href="notes/chapter1.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 1 章</span><span>3 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter1.jpg" alt="" loading="lazy"></div>
-          <h3>基本概念 <span aria-hidden="true">↗</span></h3>
-          <p>状态、动作与马尔可夫决策过程</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter2.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 2 章</span><span>10 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter2.jpg" alt="" loading="lazy"></div>
-          <h3>贝尔曼方程 <span aria-hidden="true">↗</span></h3>
-          <p>回报、状态价值与递推关系</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter3.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 3 章</span><span>11 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter3.jpg" alt="" loading="lazy"></div>
-          <h3>贝尔曼最优方程 <span aria-hidden="true">↗</span></h3>
-          <p>最优价值、贪心动作与压缩映射</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter4.pdf#page=3" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 4 章</span><span>11 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter4.jpg" alt="" loading="lazy"></div>
-          <h3>值迭代与策略迭代 <span aria-hidden="true">↗</span></h3>
-          <p>策略更新、价值更新与动态规划</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter5.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 5 章</span><span>9 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter5.jpg" alt="" loading="lazy"></div>
-          <h3>蒙特卡罗方法 <span aria-hidden="true">↗</span></h3>
-          <p>用采样轨迹估计策略价值</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter6.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 6 章</span><span>18 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter6.jpg" alt="" loading="lazy"></div>
-          <h3>随机逼近 <span aria-hidden="true">↗</span></h3>
-          <p>增量均值与 Robbins–Monro 算法</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter7.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 7 章</span><span>9 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter7.jpg" alt="" loading="lazy"></div>
-          <h3>时序差分 <span aria-hidden="true">↗</span></h3>
-          <p>一步采样、TD 误差与价值更新</p>
-        </a></li>
-        <li><a class="chapter" href="notes/chapter8.pdf#page=2" target="_blank" rel="noopener">
-          <div class="chapter-meta"><span>第 8 章</span><span>3 页</span></div>
-          <div class="peek"><img src="assets/previews/chapter8.jpg" alt="" loading="lazy"></div>
-          <h3>价值函数近似 <span aria-hidden="true">↗</span></h3>
-          <p>线性特征、最小二乘与 TD 近似</p>
-        </a></li>
-      </ol>
+
+      <nav class="bookmarks" aria-label="章节书签">
+        <a class="bookmark" href="notes/chapter1.pdf#page=2" aria-current="true" data-title="基本概念" data-pages="3" data-summary="状态、动作与马尔可夫决策过程"><span>01</span>基本概念</a>
+        <a class="bookmark" href="notes/chapter2.pdf#page=2" data-title="贝尔曼方程" data-pages="10" data-summary="回报、状态价值与递推关系"><span>02</span>贝尔曼方程</a>
+        <a class="bookmark" href="notes/chapter3.pdf#page=2" data-title="贝尔曼最优方程" data-pages="11" data-summary="最优价值、贪心动作与压缩映射"><span>03</span>贝尔曼最优</a>
+        <a class="bookmark" href="notes/chapter4.pdf#page=3" data-title="值迭代与策略迭代" data-pages="11" data-summary="策略更新、价值更新与动态规划"><span>04</span>值与策略迭代</a>
+        <a class="bookmark" href="notes/chapter5.pdf#page=2" data-title="蒙特卡罗方法" data-pages="9" data-summary="用采样轨迹估计策略价值"><span>05</span>蒙特卡罗</a>
+        <a class="bookmark" href="notes/chapter6.pdf#page=2" data-title="随机逼近" data-pages="18" data-summary="增量均值与 Robbins–Monro 算法"><span>06</span>随机逼近</a>
+        <a class="bookmark" href="notes/chapter7.pdf#page=2" data-title="时序差分" data-pages="9" data-summary="一步采样、TD 误差与价值更新"><span>07</span>时序差分</a>
+        <a class="bookmark" href="notes/chapter8.pdf#page=2" data-title="价值函数近似" data-pages="3" data-summary="线性特征、最小二乘与 TD 近似"><span>08</span>价值函数近似</a>
+      </nav>
     </section>
-    <footer><a href="#top">回到开头 ↑</a></footer>
   </main>
 </body>
 </html>
