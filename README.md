@@ -2,7 +2,7 @@
 
 <img src="assets/desk-preview.jpg" alt="教材和一页手写笔记叠放在一起" width="490">
 
-**[翻开教材](book/强化学习的数学原理%2015623207.pdf)** · 赵世钰 著 · 295 页 · [下载整本 PDF](https://github.com/cyzf1007hh/rl-math-study/raw/refs/heads/main/book/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%2015623207.pdf)
+**[标注版](book/强化学习的数学原理%2015623207.pdf)** · 赵世钰 著 · 295 页 · [下载整本 PDF](https://github.com/cyzf1007hh/rl-math-study/raw/refs/heads/main/book/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%2015623207.pdf)
 
 ## 笔记记录
 
