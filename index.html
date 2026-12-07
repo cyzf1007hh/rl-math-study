@@ -5,204 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>强化学习数学原理学习</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f6f5ee;
-      --sheet: #fffef9;
-      --ink: #192d25;
-      --muted: #495e53;
-      --line: #d8ddd2;
-      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
-      --sans: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 3px solid #5e853b; outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-    .bar { border-bottom: 1px solid var(--line); }
-    .bar-inner { min-height: 71px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .identity { display: inline-flex; align-items: center; gap: 12px; font-size: .92rem; font-weight: 750; }
-    .mark { width: 22px; height: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; transform: rotate(-6deg); }
-    .mark i { display: block; border: 1px solid #557254; border-radius: 2px; }
-    .mark i:nth-child(2), .mark i:nth-child(3) { background: #557254; }
-    nav { display: flex; gap: clamp(12px, 4vw, 32px); color: var(--muted); font-size: .875rem; white-space: nowrap; }
-    nav a:hover, footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-    main { padding-top: 34px; }
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      min-height: 414px;
-      padding: clamp(32px, 5.3vw, 68px);
-      gap: 26px;
-      align-items: center;
-      overflow: hidden;
-      isolation: isolate;
-      border-radius: 16px;
-      background: radial-gradient(ellipse at 88% 36%, #315845, #173b30 50%, #142e26 100%);
-      color: #fffef5;
-    }
-    .hero-copy { position: relative; z-index: 1; }
-    .hero h1 { margin: 0; font: 750 clamp(2.8rem, 5.55vw, 5.1rem)/1.12 var(--serif); letter-spacing: -.045em; }
-    .hero h1 span { display: block; }
-    .book-detail { margin: 22px 0 0; color: #e0ebdc; font-size: .97rem; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 27px; }
-    .primary, .secondary { display: inline-flex; gap: 10px; align-items: center; min-height: 46px; font-size: .92rem; font-weight: 700; }
-    .primary { padding: 0 17px; border-radius: 6px; background: #d9eaba; color: #1a3427; }
-    .primary:hover { background: #edfacf; }
-    .secondary { color: #ebf3e7; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #90a69a; }
-    .secondary:hover { text-decoration-color: currentColor; }
-    .hero a:focus-visible { outline-color: #e5f6c5; }
-
-    .book-stage { margin: 0; position: relative; display: grid; place-items: center; min-width: 0; min-height: 278px; }
-    .book-stage::before {
-      content: "";
-      position: absolute;
-      inset: -42px -22px;
-      z-index: -1;
-      background-image: linear-gradient(#d6eaba20 1px, transparent 1px), linear-gradient(90deg, #d6eaba20 1px, transparent 1px);
-      background-size: 40px 40px;
-      background-position: center;
-      mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
-    }
-    .book-stage::after { content: ""; position: absolute; width: 92%; aspect-ratio: 1; max-width: 330px; border: 1px solid #b4d5a66e; border-radius: 50%; z-index: -1; }
-    .book-cover {
-      display: block;
-      width: clamp(174px, 43vw, 252px);
-      max-width: 93%;
-      height: auto;
-      background: #fffef9;
-      border: 1px solid #d9ddd1;
-      border-radius: 3px 6px 6px 3px;
-      box-shadow: 4px 4px 0 #c9d1c7, 8px 8px 0 #92a99a, 12px 14px 32px #10241d99;
-      transform: rotate(7deg);
-    }
-
-    .notes { margin-top: 51px; scroll-margin-top: 24px; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 15px; }
-    .section-head h2 { margin: 0; font: 750 clamp(1.75rem, 3.2vw, 2.6rem)/1.25 var(--serif); letter-spacing: -.035em; }
-    .section-head p { margin: 0; color: var(--muted); white-space: nowrap; font-size: .875rem; }
-    .chapters { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; }
-    .chapter {
-      display: grid;
-      grid-template-columns: 36px minmax(0, 1fr) auto;
-      gap: 15px;
-      align-items: center;
-      height: 100%;
-      min-height: 94px;
-      padding: 14px 17px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--sheet);
-      transition: background-color .18s, border-color .18s;
-    }
-    .chapter:hover { background: #eff4e8; border-color: #8ca27c; }
-    .chapter-no { align-self: start; margin-top: 3px; display: grid; place-items: center; min-height: 30px; border: 1px solid #d1dfcc; border-radius: 4px; background: #ecf3e8; color: #31523d; font-size: .8rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-    .chapter h3 { margin: 0; font-size: 1.03rem; font-weight: 750; line-height: 1.4; }
-    .chapter p { margin: 5px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
-    .chapter-meta { display: flex; gap: 8px; align-items: center; white-space: nowrap; color: var(--muted); font-size: .81rem; }
-    .chapter-meta b { color: #36563f; font-size: 1.08rem; font-weight: 500; }
-    footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 43px; padding: 15px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
-
-    @media (max-width: 840px) {
-      .wrap { width: calc(100% - 44px); }
-      .chapter { gap: 10px; padding-inline: 12px; }
-      .chapter-meta { gap: 5px; }
-    }
-    @media (max-width: 680px) {
-      .wrap { width: calc(100% - 28px); }
-      .bar-inner { min-height: 61px; }
-      .identity { gap: 7px; font-size: .79rem; }
-      .mark { width: 16px; height: 16px; gap: 2px; }
-      nav { font-size: .78rem; }
-      main { padding-top: 18px; }
-      .hero { grid-template-columns: 1fr; padding: 28px 24px 32px; gap: 17px; border-radius: 12px; }
-      .actions { margin-top: 18px; }
-      .book-detail { margin-top: 13px; }
-      .book-stage { min-height: 218px; }
-      .book-stage::after { width: 235px; }
-      .notes { margin-top: 33px; }
-      .chapters { grid-template-columns: 1fr; }
-      .chapter { min-height: 83px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .chapter { transition: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/study-desk.css">
 </head>
 <body id="top">
-  <header class="bar">
-    <div class="wrap bar-inner">
-      <a class="identity" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>强化学习数学原理学习</a>
-      <nav aria-label="页面导航"><a href="#book">教材</a><a href="#notes">章节笔记</a></nav>
-    </div>
-  </header>
   <main class="wrap">
-    <section class="hero" id="book" aria-labelledby="book-title">
-      <div class="hero-copy">
-        <h1 id="book-title"><span>强化学习的</span><span>数学原理</span></h1>
-        <p class="book-detail">赵世钰 著 · 295 页 PDF</p>
+    <section class="intro" id="book" aria-labelledby="title">
+      <div class="intro-copy">
+        <h1 id="title"><span>强化学习</span><span class="highlight">数学原理学习</span></h1>
+        <p>从马尔可夫决策过程，读到价值函数近似。</p>
         <div class="actions">
-          <a class="primary" href="book/强化学习的数学原理%2015623207.pdf" target="_blank" rel="noopener">阅读书本 <span aria-hidden="true">↗</span></a>
-          <a class="secondary" href="#notes">查看章节笔记 <span aria-hidden="true">↓</span></a>
+          <a class="book-button" href="book/强化学习的数学原理%2015623207.pdf" target="_blank" rel="noopener">翻开教材 <span aria-hidden="true">↗</span></a>
+          <a class="notes-button" href="#notes">挑一章笔记 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="book-stage">
-        <img class="book-cover" src="assets/book-cover.jpg" width="600" height="717" alt="《强化学习的数学原理》封面">
+      <figure class="desk">
+        <div class="desk-papers">
+          <span class="paper-note" aria-hidden="true">
+            <img src="assets/chapter2-sheet.jpg" width="456" height="588" alt="">
+          </span>
+          <a class="paper-book" href="book/强化学习的数学原理%2015623207.pdf" target="_blank" rel="noopener">
+            <img src="assets/book-cover.jpg" width="600" height="717" alt="打开《强化学习的数学原理》PDF">
+          </a>
+        </div>
+        <figcaption>《强化学习的数学原理》 · 赵世钰 著</figcaption>
       </figure>
     </section>
+
     <section class="notes" id="notes" aria-labelledby="notes-title">
-      <div class="section-head"><h2 id="notes-title">章节笔记</h2><p>8 章 · 74 页</p></div>
+      <div class="notes-heading">
+        <h2 id="notes-title">挑一章笔记</h2>
+        <p>8 章 · 74 页</p>
+      </div>
       <ol class="chapters" role="list">
         <li><a class="chapter" href="notes/chapter1.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 1 章">01</span>
-          <div><h3>基本概念</h3><p>状态、动作、奖励与马尔可夫决策过程</p></div>
-          <span class="chapter-meta">3 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 1 章</span><span>3 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter1.jpg" alt="" loading="lazy"></div>
+          <h3>基本概念 <span aria-hidden="true">↗</span></h3>
+          <p>状态、动作与马尔可夫决策过程</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter2.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 2 章">02</span>
-          <div><h3>贝尔曼方程</h3><p>回报、状态价值与递推关系</p></div>
-          <span class="chapter-meta">10 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 2 章</span><span>10 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter2.jpg" alt="" loading="lazy"></div>
+          <h3>贝尔曼方程 <span aria-hidden="true">↗</span></h3>
+          <p>回报、状态价值与递推关系</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter3.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 3 章">03</span>
-          <div><h3>贝尔曼最优方程</h3><p>最优价值、贪心动作与压缩映射</p></div>
-          <span class="chapter-meta">11 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 3 章</span><span>11 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter3.jpg" alt="" loading="lazy"></div>
+          <h3>贝尔曼最优方程 <span aria-hidden="true">↗</span></h3>
+          <p>最优价值、贪心动作与压缩映射</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter4.pdf#page=3" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 4 章">04</span>
-          <div><h3>值迭代与策略迭代</h3><p>策略更新、价值更新与动态规划</p></div>
-          <span class="chapter-meta">11 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 4 章</span><span>11 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter4.jpg" alt="" loading="lazy"></div>
+          <h3>值迭代与策略迭代 <span aria-hidden="true">↗</span></h3>
+          <p>策略更新、价值更新与动态规划</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter5.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 5 章">05</span>
-          <div><h3>蒙特卡罗方法</h3><p>用采样轨迹估计策略价值</p></div>
-          <span class="chapter-meta">9 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 5 章</span><span>9 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter5.jpg" alt="" loading="lazy"></div>
+          <h3>蒙特卡罗方法 <span aria-hidden="true">↗</span></h3>
+          <p>用采样轨迹估计策略价值</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter6.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 6 章">06</span>
-          <div><h3>随机逼近</h3><p>增量均值与 Robbins–Monro 算法</p></div>
-          <span class="chapter-meta">18 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 6 章</span><span>18 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter6.jpg" alt="" loading="lazy"></div>
+          <h3>随机逼近 <span aria-hidden="true">↗</span></h3>
+          <p>增量均值与 Robbins–Monro 算法</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter7.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 7 章">07</span>
-          <div><h3>时序差分</h3><p>一步采样、TD 误差与价值更新</p></div>
-          <span class="chapter-meta">9 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 7 章</span><span>9 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter7.jpg" alt="" loading="lazy"></div>
+          <h3>时序差分 <span aria-hidden="true">↗</span></h3>
+          <p>一步采样、TD 误差与价值更新</p>
         </a></li>
         <li><a class="chapter" href="notes/chapter8.pdf#page=2" target="_blank" rel="noopener">
-          <span class="chapter-no" aria-label="第 8 章">08</span>
-          <div><h3>价值函数近似</h3><p>线性特征、最小二乘与 TD 近似</p></div>
-          <span class="chapter-meta">3 页 <b aria-hidden="true">↗</b></span>
+          <div class="chapter-meta"><span>第 8 章</span><span>3 页</span></div>
+          <div class="peek"><img src="assets/previews/chapter8.jpg" alt="" loading="lazy"></div>
+          <h3>价值函数近似 <span aria-hidden="true">↗</span></h3>
+          <p>线性特征、最小二乘与 TD 近似</p>
         </a></li>
       </ol>
     </section>
-    <footer><span>强化学习数学原理学习</span><a href="#top">返回顶部 ↑</a></footer>
+    <footer><a href="#top">回到开头 ↑</a></footer>
   </main>
 </body>
 </html>
