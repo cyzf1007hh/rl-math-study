@@ -13,4 +13,4 @@
 5. [蒙特卡罗方法](notes/chapter5.pdf) · 用采样轨迹估计策略价值
 6. [随机逼近](notes/chapter6.pdf) · 增量均值与 Robbins–Monro 算法
 7. [时序差分](notes/chapter7.pdf) · 一步采样、TD 误差与价值更新
-8. [价值函数近似](notes/chapter8.pdf) · 线性特征、最小二乘与 TD 近似
+8. [价值函数近似](notes/chapter8.pdf) · 线性价值近似、最小二乘 TD 与深度 Q 学习
